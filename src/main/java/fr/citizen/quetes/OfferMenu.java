@@ -52,7 +52,7 @@ public final class OfferMenu extends ChestMenu {
         }
         info.add(Component.empty());
         info.add(text("Objectif : " + o.objective(), ChatFormatting.YELLOW, false));
-        info.add(text("Récompense : " + o.reward() + " PO (virement)", ChatFormatting.GOLD, false));
+        info.add(text("Récompense : " + fr.citizen.quetes.Monnaie.ecus(o.reward()) + " (virement)", ChatFormatting.GOLD, false));
         info.add(text("Temps : " + o.minutes() / 60 + "h" + String.format("%02d", o.minutes() % 60), ChatFormatting.GRAY, false));
         c.setItem(SLOT_INFO, named(Items.WRITABLE_BOOK, text(o.title(), ChatFormatting.GOLD, false).copy().withStyle(ChatFormatting.BOLD), info));
 

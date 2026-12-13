@@ -229,16 +229,16 @@ public final class QuestManager {
             if (err == null) {
                 if (data.quests.get(q.player) == q) data.quests.remove(q.player);
                 data.setDirty();
-                CitizenQuetes.LOGGER.info("Citizen Quêtes : {} a terminé « {} », virement de {} PO", q.playerName, q.title, q.reward);
+                CitizenQuetes.LOGGER.info("Citizen Quêtes : {} a terminé « {} », virement de {} écus", q.playerName, q.title, q.reward);
                 if (p != null) {
                     p.sendSystemMessage(Component.literal("✔ Quête terminée : ").withStyle(ChatFormatting.GREEN)
                             .append(Component.literal(q.title).withStyle(ChatFormatting.YELLOW))
-                            .append(Component.literal(". Virement de " + q.reward + " PO effectué sur votre compte.").withStyle(ChatFormatting.GREEN)));
+                            .append(Component.literal(". Virement de " + fr.citizen.quetes.Monnaie.ecus(q.reward) + " effectué sur votre compte.").withStyle(ChatFormatting.GREEN)));
                     p.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.8f, 1f);
-                    showTemp(p, "§a✔ Quête terminée !", List.of("§f" + q.title, "§aVirement de §e" + q.reward + " PO", "§aeffectué sur votre compte"), 12);
+                    showTemp(p, "§a✔ Quête terminée !", List.of("§f" + q.title, "§aVirement de §e" + fr.citizen.quetes.Monnaie.ecus(q.reward), "§aeffectué sur votre compte"), 12);
                 }
             } else {
-                CitizenQuetes.LOGGER.warn("Citizen Quêtes : virement de {} PO à {} impossible pour le moment ({}) — nouvel essai dans 1 min",
+                CitizenQuetes.LOGGER.warn("Citizen Quêtes : virement de {} écus à {} impossible pour le moment ({}) — nouvel essai dans 1 min",
                         q.reward, q.playerName, err.getMessage());
                 if (p != null) refreshHud(p, q);
             }
@@ -253,7 +253,7 @@ public final class QuestManager {
         if (q.completed) {
             lines.add("§aObjectif atteint !");
             lines.add("§7Virement en cours…");
-            lines.add("§6Récompense : §e" + q.reward + " PO");
+            lines.add("§6Récompense : §e" + fr.citizen.quetes.Monnaie.ecus(q.reward));
             SidebarHud.show(p, "§6✦ " + q.title, lines);
             return;
         }
@@ -266,7 +266,7 @@ public final class QuestManager {
                 if (q.place != null) lines.add("§7X " + q.place.x() + "  Z " + q.place.z());
             }
         }
-        lines.add("§6Récompense : §e" + q.reward + " PO");
+        lines.add("§6Récompense : §e" + fr.citizen.quetes.Monnaie.ecus(q.reward));
         long left = Math.max(0, q.endsAt - System.currentTimeMillis()) / 60_000L;
         lines.add("§7Temps : §f" + left / 60 + "h" + String.format("%02d", left % 60));
         SidebarHud.show(p, "§6✦ " + q.title, lines);
