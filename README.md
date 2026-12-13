@@ -4,7 +4,7 @@ Toutes les **1h30**, un **messager du château** (PNJ EasyNPC) apparaît à une 
 
 - **Accepter** : le messager repart vers le château. Le joueur n'a pas besoin de le suivre. La quête s'affiche **à droite de l'écran** avec sa progression.
 - **Refuser**, ou pas de réponse après 60 s : le messager s'éloigne de **50 blocs**, puis il est supprimé.
-- **Quête réussie** : elle se valide toute seule. Les objets sont retirés de l'inventaire, puis un **virement Citizen Economy** arrive sur le compte du joueur. Le HUD affiche « Quête terminée ! Virement de X PO effectué sur votre compte ».
+- **Quête réussie** : elle se valide toute seule. Les objets sont retirés de l'inventaire, puis un **virement Citizen Economy** arrive sur le compte du joueur. Le HUD affiche « Quête terminée ! Virement de X écus effectué sur votre compte ».
 
 Il n'y a aucune commande à taper : tout est automatique.
 

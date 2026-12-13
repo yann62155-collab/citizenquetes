@@ -167,7 +167,7 @@ public final class QuestCommands {
             default -> "Aller jusqu'à " + q.targetName + (q.place != null ? " (X " + q.place.x() + ", Z " + q.place.z() + ")" : "");
         };
         long left = Math.max(0, q.endsAt - System.currentTimeMillis()) / 60_000L;
-        String msg = "✦ " + q.title + "\nObjectif : " + objective + "\nRécompense : " + q.reward + " PO (virement sur ton compte)"
+        String msg = "✦ " + q.title + "\nObjectif : " + objective + "\nRécompense : " + fr.citizen.quetes.Monnaie.ecus(q.reward) + " (virement sur ton compte)"
                 + "\nTemps restant : " + left / 60 + "h" + String.format("%02d", left % 60)
                 + (q.completed ? "\nObjectif atteint : virement en cours." : "\n/quete abandonner pour y renoncer.");
         c.getSource().sendSuccess(() -> Component.literal(msg).withStyle(ChatFormatting.YELLOW), false);
